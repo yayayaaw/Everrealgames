@@ -1,0 +1,6 @@
+{
+  "name": "Vanguard Arena",
+  "description": "Tactical Top-Down MOBA Battle Arena — Solo vs AI Bot, PvP Peer-to-Peer, Local 2P, and Offline Mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

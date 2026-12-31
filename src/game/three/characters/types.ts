@@ -1,0 +1,43 @@
+import * as THREE from 'three';
+import { AnimKey, LoadedCharacter } from '../gltfCharacterLoader';
+
+export interface HeroRig {
+  root: THREE.Group;
+  bodyGroup: THREE.Group;
+  hips: THREE.Group;
+  torso: THREE.Group;
+  chestCore: THREE.Mesh;
+  head: THREE.Group;
+  leftShoulder: THREE.Group;
+  rightShoulder: THREE.Group;
+  leftForearm: THREE.Group;
+  rightForearm: THREE.Group;
+  leftLeg: THREE.Group;
+  rightLeg: THREE.Group;
+  leftShin: THREE.Group;
+  rightShin: THREE.Group;
+  weaponGroup: THREE.Group;
+  offhandGroup: THREE.Group;
+  cloak?: THREE.Group;
+  coatLeft?: THREE.Group;
+  coatRight?: THREE.Group;
+  hairTail?: THREE.Group;
+  hairBangs?: THREE.Group;
+  shoulderRibbon?: THREE.Group;
+  prisms?: THREE.Group;
+  teamRing: THREE.Mesh;
+  shieldDome: THREE.Mesh;
+  armorMeshes: THREE.Mesh[];
+  emissiveMeshes: THREE.Mesh[];
+  heroId: string;
+  isGlb?: boolean;
+  gltfChar?: LoadedCharacter;
+  mixer?: THREE.AnimationMixer;
+  activeClip?: AnimKey;
+  wasDead?: boolean;
+  lastPreviewAttackTimer?: number;
+  lastAtkT?: number;
+  lastSkillT?: number;
+  lastUltT?: number;
+  lastHitFlash?: boolean;
+}
