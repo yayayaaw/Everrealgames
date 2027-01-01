@@ -131,7 +131,7 @@ export const OpeningScreen: React.FC<OpeningScreenProps> = ({ onProceed }) => {
     <motion.div
       role="button"
       tabIndex={0}
-      aria-label="Vanguard Arena — Tekan tombol atau klik di mana saja untuk melanjutkan"
+      aria-label="Everreal — Tekan tombol atau klik di mana saja untuk melanjutkan"
       onClick={handleTrigger}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -374,7 +374,7 @@ export const OpeningScreen: React.FC<OpeningScreenProps> = ({ onProceed }) => {
       <div className="relative z-10 w-full h-full flex flex-col items-center justify-between py-8 sm:py-12 px-6">
         <div className="h-4" />
 
-        {/* Central Emblem + VANGUARD ARENA Title */}
+        {/* Central Emblem + EVERREAL Title */}
         <motion.div
           initial={{ opacity: 0, y: 12, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -427,7 +427,7 @@ export const OpeningScreen: React.FC<OpeningScreenProps> = ({ onProceed }) => {
           </svg>
 
           {/* Futuristic Geometric Silver Wordmark */}
-          <h1 className="sr-only">Vanguard Arena</h1>
+          <h1 className="sr-only">Everreal</h1>
           <div className="flex flex-col items-center gap-1 sm:gap-1.5 drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)]">
             <svg
               viewBox="0 0 820 96"

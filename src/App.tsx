@@ -8,7 +8,7 @@ import { LoadingScreen } from './components/LoadingScreen';
 import { LobbyScreen } from './components/LobbyScreen';
 import { MainMenu } from './components/MainMenu';
 import { ModeSelectScreen } from './components/ModeSelectScreen';
-import { OpeningScreen } from './components/OpeningScreen';
+import { IntroGate } from './components/IntroGate';
 import { ResultsScreen } from './components/ResultsScreen';
 import { SettingsScreen } from './components/SettingsScreen';
 import { soundEngine } from './game/audio';
@@ -181,7 +181,7 @@ export default function App() {
       {introPhase !== 'ready' ? (
         <AnimatePresence mode="wait">
           {introPhase === 'opening' ? (
-            <OpeningScreen
+            <IntroGate
               key="intro-opening"
               onProceed={() => {
                 soundEngine.playPageOpen();

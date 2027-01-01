@@ -48,7 +48,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
             <div className="text-xs text-slate-400 mt-1">
               {arena.name} · Durasi {result.durationPlayed} detik ·{' '}
               <span className="font-mono-num text-amber-300 font-semibold">
-                +{result.creditsEarned} Kredit Arena
+                +{result.creditsEarned} Koin Arena
               </span>
             </div>
           </div>

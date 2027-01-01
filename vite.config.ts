@@ -6,39 +6,53 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const base = process.env.BASE || '/';
   return {
+    base,
     plugins: [
+      {
+        name: 'base-asset-paths',
+        enforce: 'pre',
+        transform(code: string, id: string) {
+          if (!id.includes('/src/') || id.includes('node_modules') || !/\.tsx?$/.test(id)) return;
+          return code.replace(/(["'`])\/(src\/assets|models)\//g, `$1${base}$2/`);
+        },
+        closeBundle() {
+          const f = path.resolve(__dirname, 'dist/models/manifest.json');
+          if (fs.existsSync(f)) fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/"\/models\//g, `"${base}models/`));
+        },
+      },
       react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'models/manifest.json'],
         manifest: {
-          id: '/',
-          name: 'Vanguard Arena',
-          short_name: 'Vanguard',
+          id: base,
+          name: 'Everreal',
+          short_name: 'Everreal',
           description: 'Tactical Top-Down MOBA Battle Arena — Solo vs AI Bot, PvP P2P, Local 2P, dan Offline Mode.',
           theme_color: '#07080A',
           background_color: '#07080A',
           display: 'fullscreen',
           orientation: 'landscape',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: 'pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: 'pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: 'pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

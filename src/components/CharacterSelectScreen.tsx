@@ -74,7 +74,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               Showcase Karakter 3D
             </h1>
             <div className="text-xs text-slate-400 mt-0.5 flex items-center gap-2">
-              <span>Kredit Tersedia</span>
+              <span>Koin Tersedia</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono-num text-amber-300 font-bold">
                 {progress.credits.toLocaleString('id-ID')}
@@ -152,7 +152,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               <>
                 <span className="text-slate-500" aria-hidden="true">·</span>
                 <span className="text-amber-300 font-semibold flex items-center gap-1">
-                  <Lock className="w-3 h-3" /> {hero.unlockCost} Kredit
+                  <Lock className="w-3 h-3" /> {hero.unlockCost} Koin
                 </span>
               </>
             )}
@@ -381,8 +381,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               >
                 <Lock className="w-4 h-4" />
                 {progress.credits >= hero.unlockCost
-                  ? `Buka Karakter (${hero.unlockCost} Kredit)`
-                  : `Butuh ${hero.unlockCost} Kredit`}
+                  ? `Buka Karakter (${hero.unlockCost} Koin)`
+                  : `Butuh ${hero.unlockCost} Koin`}
               </button>
             )}
           </div>
